@@ -1,0 +1,48 @@
+### Create group
+POST http://localhost:8080/groups
+Content-Type: application/json
+
+{
+  "name": "Goa Trip"
+}
+
+### Add Alice
+POST http://localhost:8080/groups/g1/members
+Content-Type: application/json
+
+{
+  "name": "Alice"
+}
+
+### Add Bob
+POST http://localhost:8080/groups/g1/members
+Content-Type: application/json
+
+{
+  "name": "Bob"
+}
+
+### Add Charlie
+POST http://localhost:8080/groups/g1/members
+Content-Type: application/json
+
+{
+  "name": "Charlie"
+}
+
+### Add expense
+POST http://localhost:8080/groups/g1/expenses
+Content-Type: application/json
+
+{
+  "description": "Hotel",
+  "amount": 3000,
+  "paidBy": "m1",
+  "participants": ["m1", "m2", "m3"]
+}
+
+### Get balances
+GET http://localhost:8080/groups/g1/balances
+
+### Get settlements
+GET http://localhost:8080/groups/g1/settlements
