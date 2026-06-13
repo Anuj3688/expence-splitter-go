@@ -12,6 +12,37 @@ import (
 	"expense-splitter/internal/store"
 )
 
+func TestDocsRoutes(t *testing.T) {
+	server := newTestServer()
+
+	req := httptest.NewRequest(http.MethodGet, "/docs", nil)
+	rec := httptest.NewRecorder()
+	server.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/docs status = %d, want %d", rec.Code, http.StatusOK)
+	}
+	if !bytes.Contains(rec.Body.Bytes(), []byte("SwaggerUIBundle")) {
+		t.Fatalf("/docs body does not look like Swagger UI HTML")
+	}
+
+	req = httptest.NewRequest(http.MethodGet, "/openapi.json", nil)
+	rec = httptest.NewRecorder()
+	server.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("/openapi.json status = %d, want %d", rec.Code, http.StatusOK)
+	}
+
+	var spec map[string]any
+	if err := json.NewDecoder(rec.Body).Decode(&spec); err != nil {
+		t.Fatal(err)
+	}
+	if spec["openapi"] != "3.0.3" {
+		t.Fatalf("openapi version = %v, want 3.0.3", spec["openapi"])
+	}
+}
+
 func TestExpenseSplitterAPIFlow(t *testing.T) {
 	server := newTestServer()
 

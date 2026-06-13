@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -20,12 +21,24 @@ func NewHandler(service *service.ExpenseService) *Handler {
 }
 
 func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /docs", h.swaggerDocs)
+	mux.HandleFunc("GET /openapi.json", h.openapiSpec)
 	mux.HandleFunc("POST /groups", h.createGroup)
 	mux.HandleFunc("POST /groups/{groupId}/members", h.addMember)
 	mux.HandleFunc("POST /groups/{groupId}/expenses", h.addExpense)
 	mux.HandleFunc("GET /groups/{groupId}/balances", h.getBalances)
 	mux.HandleFunc("GET /groups/{groupId}/settlements", h.getSettlements)
 	mux.HandleFunc("GET /groups/{groupId}", h.getGroup)
+}
+
+func (h *Handler) swaggerDocs(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	fmt.Fprint(w, swaggerHTML)
+}
+
+func (h *Handler) openapiSpec(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	fmt.Fprint(w, openapiJSON)
 }
 
 func (h *Handler) createGroup(w http.ResponseWriter, r *http.Request) {

@@ -25,6 +25,18 @@ The service runs on:
 http://localhost:8080
 ```
 
+Open Swagger UI:
+
+```txt
+http://localhost:8080/docs
+```
+
+The OpenAPI spec is served from:
+
+```txt
+http://localhost:8080/openapi.json
+```
+
 ## Test
 
 ```sh
